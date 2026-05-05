@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title> DOM practice </title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+     <style> 
+        body {
+            background-color: lightblue;
+        }
+        #id01 {
+            color: red;
+            text-align: center;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        #z0 {
+            background-color: blue;
+            color: lightblue;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #butt0n {
+            background-color: blue;
+            color: lightblue;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #name, #age, #wildd {
+    padding: 10px;
+    border-radius: 10px;   /* controls shape */
+    border: 1px solid #0e0e0e;
+  }
+  #wildd {
+    width: 200px;
+    padding: 10px;
+    border-radius: 10px;}
+
+    </style>
+        
+    <h1 id="id01" style="text-align: center;"> Welcome to my page </h1>
+    <form id="myForm">
+        <label> Name:</label>
+        <input type="text" id="name" placeholder="name">
+        <br>
+        <br>
+        <label>Age:</label>
+        <input type="number" id="age" placeholder="age">
+        <br>
+        <br>
+        <button type="button" id="butt0n"> Submit </button>
+        <br>
+        <br>
+        <lable>  Home town: </lable>
+        <input type="text" id=" wildd" placeholder="Enter home town">
+        
+        
+       
+        <button onclick="getUsers()" type="button" id="z0"> Submit </button>
+    
+
+
+    </form>
+    
+     <div id="userlist" >  
+            <div class="user" style="display: none;"> 
+                <strong> Name: </strong>
+                " Zack Morris "
+                <br>
+                <strong>Age:</strong>
+                "24"              <strong> Home town: </strong>
+                "North Carolina, Charlotte"
+            </div>
+             <div class="user" style="display: none;"> 
+                <strong> Name: </strong>
+                " Hannah Limon"
+                <br>
+                <strong>Age:</strong>
+                "25"
+                <strong> Home town: </strong>
+                "California, Los Angeles"
+            </div>
+             <div class="user" style="display: none;"> 
+                <strong> Name: </strong>
+                "Steven Essien"
+                <br>
+                <strong>Age:</strong>
+                "28"
+                <strong> Home town: </strong>
+                "Woodbridge, Virginia"
+            </div>
+             <div class="user" style="display: none;"> 
+                <strong> Name: </strong>
+                "Nathanel Morka"
+                <br>
+                <strong>Age:</strong>
+                "25"
+                <strong> Home town: </strong>
+                "Dumfries, Virginia"
+            </div>
+             <div class="user" style="display: none;"> 
+                <strong> Name: </strong>
+                "Azieah Diggs"
+                <br>
+                <strong>Age:</strong>
+                "19"
+                <strong> Home town: </strong>
+                "Florida, Miami"
+            </div>
+        </div>
+
+    <script>
+        document.getElementById("butt0n").addEventListener("click", function () {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+
+            alert("Name: " + name + " | Age: " + age);
+        });
+        document.getElementById("z0").addEventListener("click", function () {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let homeTown = document.getElementById("wildd").value;
+
+            alert("Name: " + name + " | Age: " + age + " | Home town: " + homeTown);
+        });
+
+
+
+        // when ESC is pressed, clear the form
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                document.getElementById("myForm").reset();
+            }
+        });
+        $(document).ready(function () {
+
+            $("#butt0n").click(function () {
+                $("#id01").css("color", "blue");
+            });
+
+
+
+
+        });
+         
+        
+
+
+    </script>
+    <script> 
+        const formE1 = document.querySelector("#myForm");
+        formE1.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const name = document.querySelector("#name").value;
+            const age = document.querySelector("#age").value;
+            const homeTown = document.querySelector("#wildd").value;
+            alert("Name: " + name + " | Age: " + age + " | Home town: " + homeTown);
+        });
+        document.querySelector("#z0").addEventListener("click", function () {
+            formE1.dispatchEvent(new Event("submit"));
+            fetch("https://jsonplaceholder.typicode.com/users")
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    const userlist = document.getElementById("userlist");
+                    userlist.innerHTML = "";
+                    data.forEach(user => {
+                        const userDiv = document.createElement("div");
+                        userDiv.classList.add("user");
+                        userDiv.innerHTML = `
+                            <strong>Name:</strong> ${user.name} <br>
+                            <strong>Age:</strong> ${user.username} <br>
+                            <strong>Home town:</strong> ${user.location.city}
+                        `;
+                        userlist.appendChild(userDiv);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching user data:', error);
+                    const userlist = document.getElementById("userlist");
+                    userlist.innerHTML = "<p class='error'> User data not found, try again later </p>";
+                });
+        });
+
+        $("#z0").click(function () {
+            $("#userlist .user").show();
+        });
+        $("z0").click(function () {
+            let name = document.getElementById("name").value();
+            let age = document.getElementById("age").value();
+            let homeTown = document.getElementById("wildd").value();
+            $("#userlist .user").append(
+                
+            );
+        });
+        
+
+    </script>
+    
+
+</body>
